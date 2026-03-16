@@ -1,0 +1,25 @@
+# 开发环境配置
+# 使用 JSONPlaceholder 公开 API 进行测试验证
+environment: development
+
+# API基础URL - JSONPlaceholder 免费API
+base_url: https://jsonplaceholder.typicode.com
+
+# 请求配置
+request:
+  timeout: 30  # 请求超时时间（秒）
+  retry: 3     # 失败重试次数
+  
+# 数据库配置（如果需要）
+database:
+  host: localhost
+  port: 3306
+  username: root
+  password: ""
+  database: test_db
+
+# 日志配置
+log:
+  level: DEBUG
+  console: true
+  file: true

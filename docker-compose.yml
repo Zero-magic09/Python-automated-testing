@@ -1,0 +1,37 @@
+# Docker Compose for AutoTestFramework
+# 提供多环境测试配置
+
+services:
+  # 开发环境测试
+  test-dev:
+    build: .
+    environment:
+      - TEST_ENV=dev
+    volumes:
+      - ./reports:/app/reports
+      - ./logs:/app/logs
+    command: pytest --alluredir=reports/allure-results -v
+
+  # 测试环境测试
+  test-staging:
+    build: .
+    environment:
+      - TEST_ENV=test
+    volumes:
+      - ./reports:/app/reports
+      - ./logs:/app/logs
+    command: pytest --alluredir=reports/allure-results -v
+
+  # 生产环境测试（冒烟测试）
+  test-prod:
+    build: .
+    environment:
+      - TEST_ENV=prod
+    volumes:
+      - ./reports:/app/reports
+      - ./logs:/app/logs
+    command: pytest -m smoke --alluredir=reports/allure-results -v
+
+# 使用示例:
+# docker-compose run --rm test-dev
+# docker-compose run --rm test-staging

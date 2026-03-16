@@ -1,0 +1,24 @@
+# 测试环境配置
+environment: testing
+
+# API基础URL
+base_url: http://test-api.example.com
+
+# 请求配置
+request:
+  timeout: 30
+  retry: 3
+  
+# 数据库配置
+database:
+  host: test-db.example.com
+  port: 3306
+  username: test_user
+  password: test_password
+  database: test_db
+
+# 日志配置
+log:
+  level: INFO
+  console: true
+  file: true

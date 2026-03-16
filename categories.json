@@ -1,0 +1,15 @@
+[
+    {
+        "name": "断言失败",
+        "messageRegex": ".*AssertionError.*",
+        "matchedStatuses": [
+            "failed"
+        ]
+    },
+    {
+        "name": "测试中断",
+        "matchedStatuses": [
+            "broken"
+        ]
+    }
+]

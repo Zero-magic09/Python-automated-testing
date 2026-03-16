@@ -1,0 +1,140 @@
+# JSONPlaceholder API 测试数据
+# 公开免费API: https://jsonplaceholder.typicode.com
+
+# 文章(Posts)接口测试
+posts_test:
+  - case_name: "获取所有文章"
+    url: "/posts"
+    method: "GET"
+    expected:
+      status_code: 200
+      json_length: 100
+  
+  - case_name: "获取单篇文章"
+    url: "/posts/1"
+    method: "GET"
+    expected:
+      status_code: 200
+      json_path:
+        - path: "$.id"
+          value: 1
+        - path: "$.userId"
+          value: 1
+  
+  - case_name: "创建新文章"
+    url: "/posts"
+    method: "POST"
+    data:
+      title: "测试文章标题"
+      body: "测试文章内容"
+      userId: 1
+    expected:
+      status_code: 201
+      json_path:
+        - path: "$.id"
+          value: 101
+  
+  - case_name: "更新文章"
+    url: "/posts/1"
+    method: "PUT"
+    data:
+      id: 1
+      title: "更新后的标题"
+      body: "更新后的内容"
+      userId: 1
+    expected:
+      status_code: 200
+      json_path:
+        - path: "$.id"
+          value: 1
+  
+  - case_name: "删除文章"
+    url: "/posts/1"
+    method: "DELETE"
+    expected:
+      status_code: 200
+
+# 用户(Users)接口测试
+users_test:
+  - case_name: "获取所有用户"
+    url: "/users"
+    method: "GET"
+    expected:
+      status_code: 200
+      json_length: 10
+  
+  - case_name: "获取单个用户"
+    url: "/users/1"
+    method: "GET"
+    expected:
+      status_code: 200
+      json_path:
+        - path: "$.id"
+          value: 1
+        - path: "$.name"
+          value: "Leanne Graham"
+        - path: "$.username"
+          value: "Bret"
+
+# 评论(Comments)接口测试
+comments_test:
+  - case_name: "获取文章评论"
+    url: "/posts/1/comments"
+    method: "GET"
+    expected:
+      status_code: 200
+      json_length: 5
+  
+  - case_name: "按邮箱筛选评论"
+    url: "/comments"
+    method: "GET"
+    params:
+      postId: 1
+    expected:
+      status_code: 200
+
+# 待办事项(Todos)接口测试
+todos_test:
+  - case_name: "获取待办列表"
+    url: "/todos"
+    method: "GET"
+    expected:
+      status_code: 200
+      json_length: 200
+
+  - case_name: "获取待办详情"
+    url: "/todos/1"
+    method: "GET"
+    expected:
+      status_code: 200
+      json_path:
+        - path: "$.title"
+          value: "delectus aut autem"
+
+  - case_name: "验证已完成项目"
+    url: "/todos"
+    method: "GET"
+    params:
+      completed: "true"
+      userId: 1
+    expected:
+      status_code: 200
+
+# 相册(Albums)接口测试
+albums_test:
+  - case_name: "获取相册列表"
+    url: "/albums"
+    method: "GET"
+    expected:
+      status_code: 200
+      json_length: 100
+
+  - case_name: "验证相册标题"
+    url: "/albums/1"
+    method: "GET"
+    expected:
+      status_code: 200
+      json_path:
+        - path: "$.title"
+          value: "quidem molestiae enim"
+

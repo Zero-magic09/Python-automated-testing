@@ -1,0 +1,24 @@
+# 生产环境配置
+environment: production
+
+# API基础URL
+base_url: https://api.example.com
+
+# 请求配置
+request:
+  timeout: 60
+  retry: 5
+  
+# 数据库配置
+database:
+  host: prod-db.example.com
+  port: 3306
+  username: prod_user
+  password: prod_password
+  database: prod_db
+
+# 日志配置
+log:
+  level: WARNING
+  console: false
+  file: true
